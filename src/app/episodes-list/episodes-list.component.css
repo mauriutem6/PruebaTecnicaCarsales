@@ -1,0 +1,84 @@
+/* Estilos sin framework */
+.main-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  text-align: center;
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 10px;
+  margin-bottom: 30px;
+}
+
+.status-message {
+  padding: 15px;
+  border-radius: 5px;
+  text-align: center;
+  font-size: 1.1em;
+}
+
+.loading {
+  background-color: #f0f8ff;
+  color: #3498db;
+}
+
+.error-box {
+  background-color: #fdd;
+  color: #c0392b;
+  border: 1px solid #c0392b;
+}
+
+.error-box button {
+  margin-top: 10px;
+  padding: 8px 15px;
+  cursor: pointer;
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 4px;
+}
+
+.results-info {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #666;
+    font-style: italic;
+}
+
+.episode-list {
+  list-style: none;
+  padding: 0;
+}
+
+.episode-item {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border: 1px solid #ecf0f1;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  padding: 15px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.episode-code {
+  background-color: #3498db;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 1.2em;
+  margin-right: 20px;
+  min-width: 80px;
+  text-align: center;
+}
+
+.episode-details p {
+    margin: 0;
+    color: #555;
+    font-size: 0.9em;
+}

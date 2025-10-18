@@ -1,0 +1,67 @@
+<div class="main-container">
+  <h1>Lista de Episodios</h1>
+
+  @if (isLoading) {
+    <p class="status-message loading">Cargando episodios... ⏳</p>
+  } @else if (error) {
+    <div class="status-message error-box">
+      <p>❌ **Error de Conexión o Servidor:**</p>
+      <p>{{ error }}</p>
+      <button (click)="loadData()">Reintentar Conexión</button>
+    </div>
+  } @else {
+    @if (paginator$ | async; as paginator) {
+      
+      <div class="results-info">
+        Mostrando {{ paginator.data.length }} episodios de {{ paginator.totalItems }} en total.
+      </div>
+
+      <app-pagination 
+        [paginator]="paginator" 
+        (changePage)="onPageChange($event)">
+      </app-pagination>
+
+      <ul class="episode-list">
+        @for (episode of paginator.data; track episode.id) {
+          <li class="episode-item"
+          (click)="toggleDetails(episode.id)"
+          [class.open]="selectedEpisodeId === episode.id"
+          style="cursor: pointer; display: flex; align-items: flex-start; gap: 15px;">
+            <span class="episode-code">{{ episode.episode }}</span>
+            <div class="episode-details">
+                <strong>{{ episode.name }}</strong>
+                <p>Fecha de Emisión: {{ episode.air_date }}</p>
+                <p>Personajes: {{ episode.characters.length }}</p>
+                <p>Episode: {{ episode.episode }}</p>
+                <p>Episode: {{ episode.url }}</p>
+                
+                
+            </div>
+
+            @if (selectedEpisodeId === episode.id) {
+            <div class="characters-list-simple">
+                <p>
+                    Characters ({{ episode.characters.length }} )
+                </p>
+                
+                <ul class="character-urls-list">
+                    @for (url of episode.characters; track $index) {
+                        <li>{{ url }}</li>
+                    }
+                </ul>
+            </div>
+            }
+
+          </li>
+        } @empty {
+          <p>No se encontraron episodios en esta página.</p>
+        }
+      </ul>
+      
+      <app-pagination 
+        [paginator]="paginator" 
+        (changePage)="onPageChange($event)">
+      </app-pagination>
+    }
+  }
+</div>

@@ -1,0 +1,19 @@
+<div class="pagination-controls">
+  <button 
+    (click)="changePage.emit(paginator.currentPage - 1)" 
+    [disabled]="paginator.currentPage === 1"
+  >
+    &lt; Anterior
+  </button>
+
+  <span class="page-info">
+    Página {{ paginator.currentPage }} de {{ paginator.totalPages }}
+  </span>
+
+  <button 
+    (click)="changePage.emit(paginator.currentPage + 1)" 
+    [disabled]="paginator.currentPage === paginator.totalPages"
+  >
+    Siguiente &gt;
+  </button>
+</div>
